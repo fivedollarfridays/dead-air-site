@@ -58,7 +58,7 @@
 <p>Like every Forge app, Dead Air writes technical logs that Atlassian holds and the developer can read, to find and fix faults. These logs carry desk and project ID numbers, check names, counts, timings and fixed error codes. They do not carry ticket text, request type names, job names, account IDs, check in tokens, the notes or units a check in sends, or anything you type into the app.</p>
 
 <h2>Rovo agent and MCP tools</h2>
-<p>Dead Air includes an optional Rovo agent and an optional MCP server. Both are read only: they can list the desks Dead Air watches, show its results and explain why something was flagged, and they cannot change anything. They read only what Dead Air already stores and the same Jira data the board reads, with the permissions of the person asking. They run inside Atlassian, and nothing they read is sent anywhere else. The agent appears only on sites that have Rovo, and Atlassian bills any Rovo usage to that site's own plan. The MCP server is off until an admin of your site turns it on for the app.</p>
+<p>Dead Air includes an optional Rovo agent and an optional MCP server. Both are read only: they can list the desks Dead Air watches, show its results and explain why something was flagged, and they cannot change anything. They read only what Dead Air already stores and the same Jira data the board reads, with the permissions of the person asking. They run inside Atlassian. The Rovo agent's answers stay in Atlassian. If an admin turns on the MCP server, tool results go to the outside client a person connects, under that client's own data terms. The agent appears only on sites that have Rovo, and Atlassian bills any Rovo usage to that site's own plan. The MCP server is off until an admin of your site turns it on for the app.</p>
 
 <h2>Personal data</h2>
 <p>The only personal data Dead Air stores is the Atlassian account ID described above. Atlassian requires apps that store account IDs to report them to its personal data reporting service and to delete or update them when an account is closed or changed. Dead Air does this weekly: when Atlassian reports an account as closed, the app ends any watch held by that account and removes its account ID. You can also email the address below at any time to have a stored account ID removed.</p>
@@ -70,7 +70,7 @@
 <h2>Changes</h2>
 <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
 
-<p class="meta">Dead Air is developed by Kevin Masterson.</p>
+<p class="meta">Dead Air is developed by Kevin Masterson. <a href="index.html">Dead Air home</a> · <a href="guide.html">User guide</a></p>
 </main>
 </body>
 </html>

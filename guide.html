@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead Air User Guide</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1b1f24; --muted:#57606a; --rule:#d8dee4; --link:#0b63ce; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9da7b3; --rule:#30363d; --link:#4ea1ff; } }
+  body { background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; margin:0; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:28px 0 8px; border-top:1px solid var(--rule); padding-top:20px; }
+  p.meta { color:var(--muted); margin:0 0 20px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:8px; border-bottom:1px solid var(--rule); }
+  a { color:var(--link); }
+  .scroll { overflow-x:auto; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:14px; }
+  td code { white-space:nowrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>Dead Air User Guide</h1>
+<p class="meta">Know when work quietly stops.</p>
+
+<p>Contents: <a href="#what-it-does">What Dead Air does</a> · <a href="#who-can-install">Who can install it</a> · <a href="#set-up">Set up in three steps</a> · <a href="#what-you-will-see">What you will see and when</a> · <a href="#status-words">The status words</a> · <a href="#outside-jira">Jobs that run outside Jira</a> · <a href="#rovo-mcp">Rovo and MCP</a> · <a href="#privacy">Privacy</a> · <a href="#support">Support</a></p>
+
+<h2 id="what-it-does">What Dead Air does</h2>
+<p>Dead Air watches a Jira Service Management desk for work that has quietly stopped: a request type that went silent, a recurring job nobody ran, or a job that ran and produced nothing. It runs entirely on Atlassian's platform and sends nothing to outside servers, unless a site admin turns on MCP access for an outside client (see Rovo and MCP).</p>
+
+<h2 id="who-can-install">Who can install it</h2>
+<p>Anyone who is a site admin of the Jira site they install on. You do not need an organization level role. A Free Jira Service Management site works, and so do both kinds of desk, team managed and company managed. You do not need to use Jira day to day.</p>
+<p>Install Dead Air from the Atlassian Marketplace.</p>
+
+<h2 id="set-up">Set up in three steps</h2>
+<ol>
+  <li><strong>Install.</strong> Install Dead Air on your site and approve the permissions. You approve once.</li>
+  <li><strong>Pick a desk.</strong> In Jira, open Apps, then Dead Air, and choose the desk you want watched.</li>
+  <li><strong>Watch it.</strong> Press Watch this desk. There is nothing else to configure.</li>
+</ol>
+
+<h2 id="what-you-will-see">What you will see and when</h2>
+<p>In the first hour:</p>
+<ul>
+  <li>The first scan runs within about an hour of watching a desk. After that it scans every hour.</li>
+  <li>The board lists each request type and recurring job it found, marked Suggested until you confirm or dismiss it.</li>
+  <li>A desk with history is read from its last 120 days. A brand new desk says there is not enough history yet. That is expected.</li>
+</ul>
+<p>In the first week:</p>
+<ul>
+  <li>A recurring job is judged after 3 runs over at least 1 day. A request type is judged after 5 requests over at least 7 days.</li>
+  <li>When something stops, Dead Air marks it Flagged on the board and opens one alert request in that desk's queue.</li>
+  <li>Confirm the items that matter and dismiss the ones that do not. Dismissed items never alert.</li>
+</ul>
+
+<h2 id="status-words">The status words</h2>
+<p>The board, the alert requests and the Rovo agent all use the same words for the same result.</p>
+<div class="scroll">
+<table>
+  <tr><th>Label</th><th>What it means and what to do</th></tr>
+  <tr><td>Flagged</td><td>Something stopped as expected. Open the alert request Dead Air filed for it, or go look at the job directly.</td></tr>
+  <tr><td>At risk</td><td>It is running later than expected but has not crossed the line yet. Keep watching it.</td></tr>
+  <tr><td>Not enough history yet</td><td>Nothing to do. Send more requests or runs, or wait for more check-ins.</td></tr>
+  <tr><td>Could not check</td><td>Dead Air could not read this desk's data this time. Try again later. It is not a sign of a problem with the job itself.</td></tr>
+  <tr><td>Healthy</td><td>Nothing to do.</td></tr>
+  <tr><td>Not applicable</td><td>This check does not apply here, for example a desk with no linked runbooks. Nothing to do.</td></tr>
+</table>
+</div>
+<p>Items Dead Air finds on its own use three more words: Suggested (Dead Air found it, confirm it or dismiss it), Confirmed (Dead Air keeps judging it and alerts if it stops) and Dismissed (never alerts, restore it if that was a mistake).</p>
+
+<h2 id="outside-jira">Jobs that run outside Jira</h2>
+<p>Scripts, scheduled jobs and automations that run outside Jira can check in with one web request after each run. A check in says what the job produced, so Dead Air can tell you when a job stops and also when it runs but produces nothing. Dead Air files each check in as one Jira issue on the watched desk.</p>
+<p>To set up, watch the desk, then on the board open Getting started and the tab My jobs run outside Jira. Make a check in token and paste a ready snippet into a job, or hand the prompt to your coding agent and let it wire up your scheduled work.</p>
+<p>The request is a POST to the desk's check in address with the header <code>Authorization: Bearer</code> and your token, and a JSON body with these fields:</p>
+<div class="scroll">
+<table>
+  <tr><th>Field</th><th>Required</th><th>What it is</th><th>Limit</th></tr>
+  <tr><td><code>job</code></td><td>yes</td><td>The job's name. Use the exact same name every run. Never put a secret, customer name or personal detail here: it becomes the Jira request title.</td><td>1 to 80 characters</td></tr>
+  <tr><td><code>measured</code></td><td>no</td><td>What the run produced, as a plain number, 0 or more. Send 0 for a run that produced nothing.</td><td>a finite number</td></tr>
+  <tr><td><code>unit</code></td><td>no</td><td>A short label for the number, such as rows or bytes.</td><td>20 characters, longer is dropped</td></tr>
+  <tr><td><code>note</code></td><td>no</td><td>Anything extra. Never put a secret or a personal detail here.</td><td>200 characters, longer is cut</td></tr>
+</table>
+</div>
+<p>The whole body can be at most 4096 bytes. A desk accepts at most 60 check ins an hour and 500 a day.</p>
+<p>Every check in gets one of six responses:</p>
+<div class="scroll">
+<table>
+  <tr><th>Response</th><th>What it means</th></tr>
+  <tr><td><code>accepted</code></td><td>The check in was filed.</td></tr>
+  <tr><td><code>bad-request</code></td><td>The body was not valid JSON, or the job or the number broke a rule above. Fix it and retry.</td></tr>
+  <tr><td><code>unauthorized</code></td><td>The token is missing or wrong, or the desk is no longer watched.</td></tr>
+  <tr><td><code>too-large</code></td><td>The body was over the size limit. Shorten the note.</td></tr>
+  <tr><td><code>rate-limited</code></td><td>The desk used its allowance for this hour or day. Wait and retry. Nothing was filed.</td></tr>
+  <tr><td><code>unavailable</code></td><td>Something on the Jira side failed. It is not your fault. Retry later.</td></tr>
+</table>
+</div>
+<p>A check in should never fail your job. Give it a short timeout, ignore the response, and carry on.</p>
+<p>About the token:</p>
+<ul>
+  <li>It is shown once, when you create it. Dead Air keeps only a hash, so it cannot show it again. Copy it right away.</li>
+  <li>Creating a new token stops the old one. There is one live token per desk.</li>
+  <li>Turning check ins off deletes the stored token hash, and stopping the watch deletes it too.</li>
+  <li>Treat it like a password. Anyone who has it can file check ins for that desk. Keep it in a secret store or an environment variable, never in source control or an agent chat. If it leaks, make a new token and the old one stops.</li>
+</ul>
+<p>Nothing shows on the board until a job has checked in 3 times. The first real result comes within about an hour of that third check in. A job that measures 0 on every run so far reads as Not enough history yet, and once it has produced output and then measures 0 for 3 runs in a row, it is Flagged. Send the number with every check in, even when it is 0.</p>
+
+<h2 id="rovo-mcp">Rovo and MCP</h2>
+<p>Dead Air also works with Atlassian Rovo, and this is optional. A Rovo agent named Dead Air answers questions such as which of my desks have gone quiet, and the same read only tools can be used by an outside client that supports MCP. A site admin turns on outside access for each install. Once it is on, tool results go to the client a person connects, under that client's own data terms. The tools only read, and each person sees only what their own permissions allow. Nothing else in Dead Air depends on Rovo.</p>
+
+<h2 id="privacy">Privacy</h2>
+<p>Dead Air stores only what it needs to judge your work, inside Atlassian, and removes a desk's history when you stop watching it (the watch record goes at once, the rest is scheduled for deletion). Read the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2 id="support">Support</h2>
+<p>Write to <a href="mailto:7kevinmasterson@gmail.com">7kevinmasterson@gmail.com</a>. Press Stop watching this desk on the board to remove its history, or uninstall from your site's Apps page at any time.</p>
+
+<p class="meta">Dead Air is developed by Kevin Masterson (Cerberry). <a href="index.html">Dead Air home</a> · <a href="privacy.html">Privacy policy</a></p>
+</main>
+</body>
+</html>
