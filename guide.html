@@ -77,7 +77,7 @@
 <div class="scroll">
 <table>
   <tr><th>Field</th><th>Required</th><th>What it is</th><th>Limit</th></tr>
-  <tr><td><code>job</code></td><td>yes</td><td>The job's name. Use the exact same name every run.</td><td>1 to 80 characters</td></tr>
+  <tr><td><code>job</code></td><td>yes</td><td>The job's name. Use the exact same name every run. Never put a secret, customer name or personal detail here: it becomes the Jira request title.</td><td>1 to 80 characters</td></tr>
   <tr><td><code>measured</code></td><td>no</td><td>What the run produced, as a plain number, 0 or more. Send 0 for a run that produced nothing.</td><td>a finite number</td></tr>
   <tr><td><code>unit</code></td><td>no</td><td>A short label for the number, such as rows or bytes.</td><td>20 characters, longer is dropped</td></tr>
   <tr><td><code>note</code></td><td>no</td><td>Anything extra. Never put a secret or a personal detail here.</td><td>200 characters, longer is cut</td></tr>
@@ -102,12 +102,12 @@
   <li>It is shown once, when you create it. Dead Air keeps only a hash, so it cannot show it again. Copy it right away.</li>
   <li>Creating a new token stops the old one. There is one live token per desk.</li>
   <li>Turning check ins off deletes the stored token hash, and stopping the watch deletes it too.</li>
-  <li>Treat it like a password. Anyone who has it can file check ins for that desk.</li>
+  <li>Treat it like a password. Anyone who has it can file check ins for that desk. Keep it in a secret store or an environment variable, never in source control or an agent chat. If it leaks, make a new token and the old one stops.</li>
 </ul>
 <p>Nothing shows on the board until a job has checked in 3 times. The first real result comes within about an hour of that third check in. A job that measures 0 on every run so far reads as Not enough history yet, and once it has produced output and then measures 0 for 3 runs in a row, it is Flagged. Send the number with every check in, even when it is 0.</p>
 
 <h2 id="rovo-mcp">Rovo and MCP</h2>
-<p>Dead Air also works with Atlassian Rovo, and this is optional. A Rovo agent named Dead Air answers questions such as which of my desks have gone quiet, and the same read only tools can be used by an outside client that supports MCP. A site admin turns on outside access for each install. The tools only read, and each person sees only what their own permissions allow. Nothing else in Dead Air depends on Rovo.</p>
+<p>Dead Air also works with Atlassian Rovo, and this is optional. A Rovo agent named Dead Air answers questions such as which of my desks have gone quiet, and the same read only tools can be used by an outside client that supports MCP. A site admin turns on outside access for each install. Once it is on, tool results go to the client a person connects, under that client's own data terms. The tools only read, and each person sees only what their own permissions allow. Nothing else in Dead Air depends on Rovo.</p>
 
 <h2 id="privacy">Privacy</h2>
 <p>Dead Air stores only what it needs to judge your work, inside Atlassian, and removes a desk's history when you stop watching it (the watch record goes at once, the rest is scheduled for deletion). Read the <a href="privacy.html">privacy policy</a>.</p>
