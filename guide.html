@@ -28,7 +28,7 @@
 <p>Contents: <a href="#what-it-does">What Dead Air does</a> · <a href="#who-can-install">Who can install it</a> · <a href="#set-up">Set up in three steps</a> · <a href="#what-you-will-see">What you will see and when</a> · <a href="#status-words">The status words</a> · <a href="#outside-jira">Jobs that run outside Jira</a> · <a href="#rovo-mcp">Rovo and MCP</a> · <a href="#privacy">Privacy</a> · <a href="#support">Support</a></p>
 
 <h2 id="what-it-does">What Dead Air does</h2>
-<p>Dead Air watches a Jira Service Management desk for work that has quietly stopped: a request type that went silent, a recurring job nobody ran, or a job that ran and produced nothing. It runs entirely inside Atlassian, and nothing it reads leaves your site.</p>
+<p>Dead Air watches a Jira Service Management desk for work that has quietly stopped: a request type that went silent, a recurring job nobody ran, or a job that ran and produced nothing. It runs entirely on Atlassian's platform and sends nothing to outside servers.</p>
 
 <h2 id="who-can-install">Who can install it</h2>
 <p>Anyone who is a site admin of the Jira site they install on. You do not need an organization level role. A Free Jira Service Management site works, and so do both kinds of desk, team managed and company managed. You do not need to use Jira day to day.</p>
@@ -101,7 +101,7 @@
 <ul>
   <li>It is shown once, when you create it. Dead Air keeps only a hash, so it cannot show it again. Copy it right away.</li>
   <li>Creating a new token stops the old one. There is one live token per desk.</li>
-  <li>Turning check ins off deletes the token, and stopping the watch deletes it too.</li>
+  <li>Turning check ins off deletes the stored token hash, and stopping the watch deletes it too.</li>
   <li>Treat it like a password. Anyone who has it can file check ins for that desk.</li>
 </ul>
 <p>Nothing shows on the board until a job has checked in 3 times. The first real result comes within about an hour of that third check in. A job that measures 0 on every run so far reads as Not enough history yet, and once it has produced output and then measures 0 for 3 runs in a row, it is Flagged. Send the number with every check in, even when it is 0.</p>
@@ -110,10 +110,10 @@
 <p>Dead Air also works with Atlassian Rovo, and this is optional. A Rovo agent named Dead Air answers questions such as which of my desks have gone quiet, and the same read only tools can be used by an outside client that supports MCP. A site admin turns on outside access for each install. The tools only read, and each person sees only what their own permissions allow. Nothing else in Dead Air depends on Rovo.</p>
 
 <h2 id="privacy">Privacy</h2>
-<p>Dead Air stores only what it needs to judge your work, inside Atlassian, and deletes a desk's history when you stop watching it. Read the <a href="privacy.html">privacy policy</a>.</p>
+<p>Dead Air stores only what it needs to judge your work, inside Atlassian, and removes a desk's history when you stop watching it (the watch record goes at once, the rest is scheduled for deletion). Read the <a href="privacy.html">privacy policy</a>.</p>
 
 <h2 id="support">Support</h2>
-<p>Write to <a href="mailto:7kevinmasterson@gmail.com">7kevinmasterson@gmail.com</a>. Press Stop watching this desk on the board to delete its history, or uninstall from your site's Apps page at any time.</p>
+<p>Write to <a href="mailto:7kevinmasterson@gmail.com">7kevinmasterson@gmail.com</a>. Press Stop watching this desk on the board to remove its history, or uninstall from your site's Apps page at any time.</p>
 
 <p class="meta">Dead Air is developed by Kevin Masterson (Cerberry). <a href="index.html">Dead Air home</a> · <a href="privacy.html">Privacy policy</a></p>
 </main>
