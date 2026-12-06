@@ -20,7 +20,7 @@
 <body>
 <main>
 <h1>Dead Air Privacy Policy</h1>
-<p class="meta">Applies to the Dead Air and Dead Air Beta apps for Atlassian Cloud. Effective December 3, 2026.</p>
+<p class="meta">Applies to the Dead Air and Dead Air Beta apps for Atlassian Cloud. Effective December 10, 2026.</p>
 
 <p>Dead Air watches Jira Service Management desks for work that has quietly stopped, such as a request type that went silent or a recurring task that was not done. This page explains what the app stores, where it stores it, and how to have it removed.</p>
 
@@ -45,7 +45,9 @@
   <tr><td>Setup choices: which suggested items you confirmed or dismissed (stored as short codes, not names), and the names and schedules of any expected jobs you type in</td><td>So a dismissed item stays out of the health counts and alerts, and so the board can show when an expected job first appears</td><td>Until you remove them, or the watch ends</td></tr>
   <tr><td>Scan log: one entry per scan with counts and one-way hashes, chained so tampering shows</td><td>So you can verify that scans ran and were not altered</td><td>30 days</td></tr>
   <tr><td>Check in token: a one way hash of each desk's check in token, and the time the token was created. The token itself is shown once and is never stored.</td><td>So the app can tell your jobs' check ins from anyone else calling the check in address</td><td>Until you turn check ins off or create a new token, or the watch ends</td></tr>
-  <tr><td>Check in counters: how many check ins a desk accepted this hour and this day, and a running count of refused ones</td><td>To hold the limits of 60 an hour and 500 a day for a desk, and to keep bad calls from adding up</td><td>Until the watch ends</td></tr>
+  <tr><td>Check in counters: how many check ins a desk accepted this hour and this day</td><td>To hold the limits of 60 an hour and 500 a day for a desk</td><td>Until the watch ends</td></tr>
+  <tr><td>A count of refused check in calls for the whole install, with no desk, token or caller detail</td><td>To keep bad calls from adding up</td><td>While the app is installed</td></tr>
+  <tr><td>For a watched desk whose project Jira cannot find, how many hourly scans in a row it was missing (at most 3)</td><td>So a deleted or archived project's watch ends after three scans, not after 30 days</td><td>Until the project is found again or the watch ends</td></tr>
   <tr><td>Records of alert issues the app opened: the alert issue's key (for example DAD-123) and when it was opened, kept on the scan history of the item it is about, and a one way hash used to stop two scans opening the same alert</td><td>So the same problem does not open duplicate alerts</td><td>The issue key is kept while the problem lasts, and is deleted when the item recovers, when its scan history row is deleted, or when the watch ends. The hash is deleted after 90 days.</td></tr>
 </table>
 <p>Dead Air stores no people's names, email addresses or passwords. It does not store ticket descriptions, comments or attachments. The only ticket text it keeps is the short names described above: request type names, series names taken from the summary line of recurring requests, job names you type in yourself, and job names your own jobs send in a check in. When it opens an alert issue on your desk, that issue lives in your Jira like any other ticket and follows your site's own retention.</p>
