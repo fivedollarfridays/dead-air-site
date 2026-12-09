@@ -33,7 +33,7 @@
   <li>issues and service desk requests on desks you choose to watch, including their dates, request types and status;</li>
   <li>the last-edited date of Confluence pages linked from incidents, if the Confluence part is installed;</li>
   <li>whether the person watching a desk still has access to it;</li>
-  <li>who created each issue and request it reads: whether an app or a person created it, and which account, so it can tell a job that an automation files on a schedule from work people file. This is read while the board or a scan runs and is never kept. The creator's name is not read;</li>
+  <li>who created each issue and request it reads: whether an app or a person created it, and which account, so it can tell a job that an automation files on a schedule from work people file. This is read while the board or a scan runs and is never kept. The creator's name is not kept;</li>
   <li>the text of the runbook pages your incidents link to, read as you, so you only ever see suggestions from pages you can open. Dead Air reads only the headings, list items and table rows, to find the names of jobs a runbook says run every day, week or month. The page text is never kept: only the job names, and the page IDs and titles, are stored with the suggestions.</li>
 </ul>
 
@@ -53,7 +53,7 @@
   <tr><td>For a watched desk whose project Jira cannot find, how many hourly scans in a row it was missing (at most 3)</td><td>So a deleted or archived project's watch ends after three scans, not after 30 days</td><td>Until the project is found again or the watch ends</td></tr>
   <tr><td>Records of alert issues the app opened: the alert issue's key (for example DAD-123) and when it was opened, kept on the scan history of the item it is about, and a one way hash used to stop two scans opening the same alert</td><td>So the same problem does not open duplicate alerts</td><td>The issue key is kept while the problem lasts, and is deleted when the item recovers, when its scan history row is deleted, or when the watch ends. The hash is deleted after 90 days.</td></tr>
 </table>
-<p>Dead Air stores no people's names, email addresses or passwords. It does not store ticket descriptions, comments or attachments. The only ticket text it keeps is the short names described above: request type names, series names taken from the summary line of recurring requests and issues, job names you type in yourself, and job names your own jobs send in a check in. When it opens an alert issue on your desk, that issue lives in your Jira like any other ticket and follows your site's own retention.</p>
+<p>Dead Air stores no people's names, email addresses or passwords. It does not store ticket descriptions, comments or attachments. The only ticket text it keeps is the short names described above: request type names, series names taken from the summary line of recurring requests and issues, job names read from the runbook pages your incidents link to, job names you type in yourself, and job names your own jobs send in a check in. When it opens an alert issue on your desk, that issue lives in your Jira like any other ticket and follows your site's own retention.</p>
 
 <h2>Check ins from outside Jira</h2>
 <p>If you turn it on for a desk, your scripts and scheduled jobs can check in over the internet. Each install has its own check in address. That address is public, so the lock is the check in token: a call without the right token is refused and nothing is filed. Dead Air only receives these calls. It does not call out, and nothing is sent outside Atlassian.</p>
